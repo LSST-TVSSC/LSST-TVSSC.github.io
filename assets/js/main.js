@@ -19,7 +19,9 @@ $(function() {
 
     // Loaded with a <script> tag (not $.load) so it also works from file:///.
     var menusScript = document.createElement("script");
-    menusScript.src = base + "assets/js/menus.js?v=1";
+    // The ?v= value changes every hour, so edits to menus.js reach visitors within an hour
+    // without anyone having to bump a version number.
+    menusScript.src = base + "assets/js/menus.js?v=" + Math.floor(Date.now() / 3600000);
     menusScript.onload = function() {
         var menus = window.TVS_MENUS || {};
         $("#nav").html(menus.topbar || "");

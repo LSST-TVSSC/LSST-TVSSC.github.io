@@ -11,6 +11,10 @@
 
 	Write links relative to the site root (e.g. "members.html"). Pages in a
 	sub-folder set data-base="../" on <body>, and their links are adjusted automatically.
+
+	Caching: browsers re-check this file at least once an hour, so menu edits need
+	nothing else. If you change assets/js/main.js itself, bump the ?v= number on its
+	<script src="assets/js/main.js?v=..."> tag in every page so visitors get the new copy.
 */
 window.TVS_MENUS = {
 
