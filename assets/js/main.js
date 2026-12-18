@@ -5,7 +5,30 @@
 */
 $(function() {
 
-    $("#nav").load("menu.html?v=2");
+    // Shared menus (top bar + side ☰ menu) are defined once in assets/js/menus.js.
+    // Pages in a sub-folder set <body data-base="../"> so the file and its relative links still resolve.
+    var base = $("body").attr("data-base") || "";
+
+    function fixLinks($el) {
+        if (!base) return;
+        $el.find("a[href]").each(function() {
+            var href = $(this).attr("href");
+            if (!/^([a-z]+:|#|\/)/i.test(href)) $(this).attr("href", base + href);
+        });
+    }
+
+    // Loaded with a <script> tag (not $.load) so it also works from file:///.
+    var menusScript = document.createElement("script");
+    menusScript.src = base + "assets/js/menus.js?v=1";
+    menusScript.onload = function() {
+        var menus = window.TVS_MENUS || {};
+        $("#nav").html(menus.topbar || "");
+        $("#sidemenu").html(menus.side || "");
+        fixLinks($("#nav"));
+        fixLinks($("#sidemenu"));
+        activeNav();
+    };
+    document.head.appendChild(menusScript);
 
     function activeNav() {
         var pgurl = window.location.href.substr(window.location.href.lastIndexOf("/")+1);
